@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { DeepD } from "./deep-d";
 
 // Intro loader, played once per browser visit.
 //
@@ -176,7 +177,7 @@ function Intro() {
           </div>
         </div>
       </div>
-      <span className="ld-qe-brand">DeepWebStudios<i>.</i></span>
+      <span className="ld-qe-brand"><DeepD />DeepWebStudios</span>
       <div className="ld-qe-progress" style={{ ["--progress-s" as string]: `${LIFT_AT_S}s` }} />
     </>
   );

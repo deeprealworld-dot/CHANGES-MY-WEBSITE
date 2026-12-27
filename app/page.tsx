@@ -1,8 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import { DeepD } from "./deep-d";
 import { HeroSquareTrail } from "./hero-square-trail";
 
 type CaseStudy = {
@@ -194,10 +194,8 @@ export default function Home() {
     <main className="overflow-hidden bg-white text-[#1f2937]">
       <header className="fixed inset-x-0 top-0 z-50 flex h-20 items-center justify-between border-b border-[#0f172a]/10 bg-white/95 px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12">
         <a className="brand-lockup" href="#top" onClick={closeMenu}>
-          <Image alt="" aria-hidden="true" height={34} priority src="/favicon.png" width={34} />
-          <span className="anton text-[23px] text-[#0f172a]">
-            DEEPWEBSTUDIOS<span className="text-[#2563eb]">.</span>
-          </span>
+          <DeepD />
+          <span className="anton text-[23px]">DEEPWEBSTUDIOS</span>
         </a>
 
         <nav
@@ -363,7 +361,7 @@ export default function Home() {
             <div><span className="micro-label">01 / Custom craft</span><h3>Custom UI/UX design</h3><p>Every layout, type choice, and interaction is shaped around your brand—not pulled from a generic template.</p><div className="mt-7 flex flex-wrap gap-2"><span className="tag">Anton</span><span className="tag">Satoshi</span><span className="tag">#2563EB</span></div></div>
             <div className="browser-mock" aria-hidden="true">
               <div className="browser-bar"><i /><i /><i /><span>deepwebstudios.com</span></div>
-              <div className="browser-body"><aside><b>D.</b><i /><i /><i /></aside><div><small>LOCAL BUSINESS / DIGITAL STUDIO</small><strong>STAND OUT<br /><em>ONLINE.</em></strong><span>BUILD IT BETTER →</span><mark>YOUR BRAND ↖</mark></div><section><small>TYPE</small><b>Anton</b><small>COLOUR</small><i>#2563EB</i><small>ALIGN</small><span>≡ ≣ ≡</span></section></div>
+              <div className="browser-body"><aside><DeepD /><i /><i /><i /></aside><div><small>LOCAL BUSINESS / DIGITAL STUDIO</small><strong>STAND OUT<br /><em>ONLINE.</em></strong><span>BUILD IT BETTER →</span><mark>YOUR BRAND ↖</mark></div><section><small>TYPE</small><b>Anton</b><small>COLOUR</small><i>#2563EB</i><small>ALIGN</small><span>≡ ≣ ≡</span></section></div>
             </div>
           </article>
           <article className="bento-card bg-[#0f172a] text-white">
@@ -472,7 +470,7 @@ export default function Home() {
 
       <footer className="bg-[#0a0f1c] text-white">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-6 py-20 md:grid-cols-[2fr_.7fr_.8fr] lg:px-12 lg:py-24">
-          <div><a className="anton text-3xl" href="#top">DEEPWEBSTUDIOS<span className="text-[#2563eb]">.</span></a><p className="mt-7 max-w-md text-lg leading-relaxed text-white/55">Distinctive websites for ambitious businesses, designed and built in Mumbai.</p></div>
+          <div><a className="brand-lockup brand-lockup-footer" href="#top"><DeepD /><span className="anton text-3xl">DEEPWEBSTUDIOS</span></a><p className="mt-7 max-w-md text-lg leading-relaxed text-white/55">Distinctive websites for ambitious businesses, designed and built in Mumbai.</p></div>
           <div className="footer-column"><span>Explore</span><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a></div>
           <div className="footer-column"><span>Contact</span><a href="mailto:support@deepwebstudios.com">Email the studio</a><p>Based in Mumbai, India. Working with clients worldwide.</p></div>
         </div>
