@@ -228,12 +228,12 @@ export default function Home() {
           <h1 className="anton text-[clamp(48px,8.3vw,124px)] leading-[.98] text-[#0f172a]">
             We build websites<br />that win <span className="highlight">trust</span>
           </h1>
-          <p className="mx-auto mt-11 max-w-3xl text-lg leading-relaxed text-[#5b6b82] md:text-2xl">
+          <p className="mx-auto mt-11 max-w-3xl text-lg leading-relaxed text-[#475569] md:text-2xl">
             Distinctive, fast websites for ambitious businesses that want to stand out,
             build credibility, and turn more visitors into real inquiries.
           </p>
           <p className="anton mx-auto mt-6 text-balance text-base tracking-[.04em] text-[#0f172a] md:text-xl">
-            Custom design. <span className="text-[#2563eb]">Thoughtful development.</span> Ready-to-launch websites.
+            Custom design. <span className="text-[#1d4ed8]">Thoughtful development.</span> Ready-to-launch websites.
           </p>
           <div className="mt-11 flex flex-col items-center justify-center gap-7 sm:flex-row">
             <a className="primary-cta hero-cta" href="#contact">Start a project <span>↗</span></a>

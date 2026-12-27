@@ -178,11 +178,6 @@ function Intro({ blockRef }: { blockRef: RefObject<HTMLDivElement | null> }) {
       <canvas className="ld-canvas" ref={canvasRef} />
       <div className="ld-qe">
         <div className="ld-qe-block" ref={blockRef}>
-          <div className="ld-qe-index">
-            {WORDS.slice(0, 3).map((_, index) => (
-              <span key={index} style={{ animationDelay: `${wordAt(index) + 0.1}s` }}>0{index + 1} / 03</span>
-            ))}
-          </div>
           <div className="ld-qe-line">
             {WORDS.map((word, index) => (
               <span
