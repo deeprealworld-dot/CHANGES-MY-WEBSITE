@@ -2,17 +2,20 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteLoader } from "./site-loader";
 
+const title = "DeepWebStudios | Websites That Win Trust";
+const description =
+  "Distinctive, fast websites for ambitious businesses—custom design and thoughtful development, built to earn trust and generate real inquiries.";
+
+// Browser, phone and share images come from the files beside this one: favicon.ico, icon.svg,
+// apple-icon.png and opengraph-image.png.
 export const metadata: Metadata = {
-  title: "DeepWebStudios | Websites That Win Trust",
-  description:
-    "Distinctive, fast websites for ambitious businesses—custom design and thoughtful development, built to earn trust and generate real inquiries.",
+  metadataBase: new URL("https://www.deepwebstudios.com"),
+  title,
+  description,
+  openGraph: { type: "website", url: "/", siteName: "DeepWebStudios", title, description },
+  twitter: { card: "summary_large_image", title, description },
   other: {
     "codex-preview": "development",
-  },
-  icons: {
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
   },
 };
 
