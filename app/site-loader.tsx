@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { DeepD } from "./deep-d";
+import { DIVE_MS, IntoTheD } from "./into-the-d";
 
 // Intro loader, played once per browser visit.
 //
@@ -16,14 +17,12 @@ const FIRST_S = 0.3;
 const wordAt = (index: number) => FIRST_S + index * BEAT_S; // 0.3, 0.92, 1.54, 2.16
 const RULE_AFTER_S = 0.4; // the blue rule starts sweeping once TRUST. has settled
 const RING_S = 2.2; // each hairline ring takes this long to cross the screen
-const LIFT_AT_S = 3.35; // after the rule has landed and held for a beat
-const LIFT_S = 1.1; // keep in sync with the transition on .ld.is-lift
-// Unmount only after the curtain has fully lifted off the screen.
-const RUN_MS = Math.round((LIFT_AT_S + LIFT_S) * 1000) + 150;
-const EXIT_MS = 40; // natural end: the curtain is already off screen
+const DIVE_AT_S = 3.2; // the rule has landed; from here it opens into the Deep D
+const EXIT_MS = 40; // natural end: the page is already fully in view
 const SKIP_EXIT_MS = 380; // skipped: fade out instead of cutting
-// If fonts are very slow, do not wait for them forever.
+// If fonts are very slow, do not wait for them forever; and if the dive cannot finish (a hidden tab, say), end anyway.
 const MAX_WAIT_MS = 6000;
+const GIVE_UP_MS = MAX_WAIT_MS + DIVE_MS + 600;
 
 // Whether this visit gets the intro. Read once, before the effect below removes the attribute.
 let showIntro: boolean | null = null;
@@ -34,7 +33,24 @@ export function SiteLoader() {
   const show = useSyncExternalStore(noSubscribe, readShowIntro, () => false);
   const [phase, setPhase] = useState<"run" | "exit" | "done">("run");
   const [skipped, setSkipped] = useState(false);
-  const [lifting, setLifting] = useState(false);
+  const [diving, setDiving] = useState(false);
+  const [covered, setCovered] = useState(false);
+  const blockRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<(wasSkipped: boolean) => void>(() => {});
+
+  const getRule = useCallback(() => {
+    const word = blockRef.current?.querySelector(".is-trust");
+    if (!word) return undefined;
+    // The rule is the word's ::after: 3px tall, a tenth of the type size below it.
+    const box = word.getBoundingClientRect();
+    const top = box.bottom + parseFloat(getComputedStyle(word).fontSize) * 0.1 - 3;
+    return new DOMRect(box.left, top, box.width, 3);
+  }, []);
+  const onCovered = useCallback(() => {
+    setCovered(true);
+    document.documentElement.setAttribute("data-loader-arrive", "");
+  }, []);
+  const onDone = useCallback(() => endRef.current(false), []);
 
   useEffect(() => {
     if (!show) return;
@@ -54,6 +70,7 @@ export function SiteLoader() {
     const cleanup = () => {
       root.removeAttribute("data-loader");
       root.removeAttribute("data-loader-live");
+      root.removeAttribute("data-loader-arrive");
       window.removeEventListener("wheel", blockScroll);
       window.removeEventListener("touchmove", blockScroll);
     };
@@ -69,14 +86,15 @@ export function SiteLoader() {
         }, wasSkipped ? SKIP_EXIT_MS : EXIT_MS),
       );
     };
+    endRef.current = end;
     const check = () => {
-      if (minElapsed && fontsReady) end(false);
+      if (minElapsed && fontsReady) setDiving(true);
     };
     const skip = () => end(true);
 
-    timers.push(window.setTimeout(() => setLifting(true), LIFT_AT_S * 1000));
-    timers.push(window.setTimeout(() => ((minElapsed = true), check()), RUN_MS));
-    timers.push(window.setTimeout(() => end(false), MAX_WAIT_MS));
+    timers.push(window.setTimeout(() => ((minElapsed = true), check()), DIVE_AT_S * 1000));
+    timers.push(window.setTimeout(() => setDiving(true), MAX_WAIT_MS));
+    timers.push(window.setTimeout(() => end(false), GIVE_UP_MS));
     document.fonts.ready.then(() => ((fontsReady = true), check()));
 
     // Any tap or key press skips the intro.
@@ -93,15 +111,16 @@ export function SiteLoader() {
   if (!show || phase === "done") return null;
 
   return (
-    <div aria-hidden="true" className={`ld ${lifting ? "is-lift" : ""} ${phase === "exit" ? "is-exit" : ""} ${skipped ? "is-skip" : ""}`}>
-      <Intro />
+    <div aria-hidden="true" className={`ld ${covered ? "is-open" : ""} ${phase === "exit" ? "is-exit" : ""} ${skipped ? "is-skip" : ""}`}>
+      {!covered && <Intro blockRef={blockRef} />}
+      {diving && <IntoTheD getRule={getRule} onCovered={onCovered} onDone={onDone} />}
     </div>
   );
 }
 
 /* Restrained and slow: a hairline grid with small "+" marks, words that rise out of an invisible line,
-   one hairline ring per beat, a thin blue rule under TRUST., then the whole screen lifts like a curtain. */
-function Intro() {
+   one hairline ring per beat, and a thin blue rule under TRUST. that into-the-d.tsx picks up from. */
+function Intro({ blockRef }: { blockRef: RefObject<HTMLDivElement | null> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -158,12 +177,7 @@ function Intro() {
       <div className="ld-grid" />
       <canvas className="ld-canvas" ref={canvasRef} />
       <div className="ld-qe">
-        <div className="ld-qe-block">
-          <div className="ld-qe-index">
-            {WORDS.slice(0, 3).map((_, index) => (
-              <span key={index} style={{ animationDelay: `${wordAt(index) + 0.1}s` }}>0{index + 1} / 03</span>
-            ))}
-          </div>
+        <div className="ld-qe-block" ref={blockRef}>
           <div className="ld-qe-line">
             {WORDS.map((word, index) => (
               <span
@@ -178,7 +192,7 @@ function Intro() {
         </div>
       </div>
       <span className="ld-qe-brand"><DeepD />DeepWebStudios</span>
-      <div className="ld-qe-progress" style={{ ["--progress-s" as string]: `${LIFT_AT_S}s` }} />
+      <div className="ld-qe-progress" style={{ ["--progress-s" as string]: `${DIVE_AT_S}s` }} />
     </>
   );
 }

@@ -221,19 +221,19 @@ export default function Home() {
       <section className="hero-grid relative flex min-h-[760px] items-center justify-center px-6 pb-24 pt-44 text-center md:min-h-screen" id="top">
         <div className="hero-glow" />
         <HeroSquareTrail />
-        <div className="relative z-10 mx-auto max-w-[1250px]">
+        <div className="hero-content relative z-10 mx-auto max-w-[1250px]">
           <div className="mb-9 inline-flex items-center gap-2.5 rounded-full border border-[#0f172a]/10 bg-white/90 px-3.5 py-2 text-[10px] font-black uppercase tracking-[.16em] text-[#5b6b82]">
             <span className="status-dot h-2 w-2 rounded-full bg-[#14b8a6]" />Available for new projects
           </div>
           <h1 className="anton text-[clamp(48px,8.3vw,124px)] leading-[.98] text-[#0f172a]">
             We build websites<br />that win <span className="highlight">trust</span>
           </h1>
-          <p className="mx-auto mt-11 max-w-3xl text-lg leading-relaxed text-[#5b6b82] md:text-2xl">
+          <p className="mx-auto mt-11 max-w-3xl text-lg leading-relaxed text-[#475569] md:text-2xl">
             Distinctive, fast websites for ambitious businesses that want to stand out,
             build credibility, and turn more visitors into real inquiries.
           </p>
           <p className="anton mx-auto mt-6 text-balance text-base tracking-[.04em] text-[#0f172a] md:text-xl">
-            Custom design. <span className="text-[#2563eb]">Thoughtful development.</span> Ready-to-launch websites.
+            Custom design. <span className="text-[#1d4ed8]">Thoughtful development.</span> Ready-to-launch websites.
           </p>
           <div className="mt-11 flex flex-col items-center justify-center gap-7 sm:flex-row">
             <a className="primary-cta hero-cta" href="#contact">Start a project <span>↗</span></a>
